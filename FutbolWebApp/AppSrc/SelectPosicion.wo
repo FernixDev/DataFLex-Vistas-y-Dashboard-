@@ -1,0 +1,62 @@
+// C:\DataFlex Projects\FutbolWebApp\AppSrc\SelectPosicion.wo
+// SelectPosicion
+//
+
+Use cWebView.pkg
+Use cWebList.pkg
+Use cWebMenuGroup.pkg
+Use cWebMenuItem.pkg
+Use cWebColumn.pkg
+
+Use cposicionDataDictionary.dd
+
+Object oSelectPosicion is a cWebView
+    Set psCaption to "SelectPosicion"
+    Set peWebViewStyle to wvsDrilldown
+    Set peViewType to vtSelect
+    Set piColumnCount to 12
+    Set pbShowCaption to False
+    Set piMaxWidth to 1024
+
+    Object oposicion_DD is a cposicionDataDictionary
+    End_Object 
+
+    Set Main_DD To oposicion_DD
+    Set Server  To oposicion_DD
+
+
+    Object oList is a cWebList
+        Set piColumnSpan to 0
+        Set psCSSClass to "MobileList"
+        Set pbServerOnRowClick to True
+        Set pbFillHeight to True
+        Set pbShowHeader to False
+        Set piSortColumn to 0
+
+        Object oposicionNombre is a cWebColumn
+            Entry_Item posicion.Nombre
+            Set psCaption to "posicion.Nombre"
+            Set piWidth to 600
+        End_Object 
+
+        Procedure OnRowClick String sRowId
+            Send NavigateClose Self
+        End_Procedure
+
+    End_Object 
+
+    Object oActionGroup is a cWebMenuGroup
+
+        Object oSearch is a cWebMenuItem
+            Set psCSSClass to "WebPromptMenuItem"
+            Set psCaption to "Search"
+
+            Procedure OnClick
+                Send Search of oList
+            End_Procedure
+
+        End_Object 
+    End_Object 
+
+
+End_Object 

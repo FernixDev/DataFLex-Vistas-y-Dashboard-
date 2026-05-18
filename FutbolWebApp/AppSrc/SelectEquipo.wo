@@ -1,0 +1,74 @@
+// C:\DataFlex Projects\FutbolWebApp\AppSrc\SelectEquipo.wo
+// SelectEquipo
+//
+
+Use cWebView.pkg
+Use cWebList.pkg
+Use cWebMenuGroup.pkg
+Use cWebMenuItem.pkg
+Use cWebColumn.pkg
+
+Use cligaDataDictionary.dd
+Use cequipoDataDictionary.dd
+
+Object oSelectEquipo is a cWebView
+    Set psCaption to "SelectEquipo"
+    Set peWebViewStyle to wvsDrilldown
+    Set peViewType to vtSelect
+    Set piColumnCount to 12
+    Set pbShowCaption to False
+    Set piMaxWidth to 1024
+
+    Object oliga_DD is a cligaDataDictionary
+    End_Object 
+
+    Object oequipo_DD is a cequipoDataDictionary
+        Set DDO_Server To oliga_DD
+    End_Object 
+
+    Set Main_DD To oequipo_DD
+    Set Server  To oequipo_DD
+
+
+    Object oList is a cWebList
+        Set piColumnSpan to 0
+        Set psCSSClass to "MobileList"
+        Set pbServerOnRowClick to True
+        Set pbFillHeight to True
+        Set pbShowHeader to False
+        Set piSortColumn to 0
+
+        Object oequipoNombre is a cWebColumn
+            Entry_Item equipo.Nombre
+            Set psCaption to "equipo.Nombre"
+            Set piWidth to 600
+        End_Object 
+
+        Object oequipoLigaID is a cWebColumn
+            Entry_Item equipo.LigaID
+            Set psCaption to "equipo.LigaID"
+            Set piWidth to 100
+            Set pbNewLine to True
+        End_Object 
+
+        Procedure OnRowClick String sRowId
+            Send NavigateClose Self
+        End_Procedure
+
+    End_Object 
+
+    Object oActionGroup is a cWebMenuGroup
+
+        Object oSearch is a cWebMenuItem
+            Set psCSSClass to "WebPromptMenuItem"
+            Set psCaption to "Search"
+
+            Procedure OnClick
+                Send Search of oList
+            End_Procedure
+
+        End_Object 
+    End_Object 
+
+
+End_Object 

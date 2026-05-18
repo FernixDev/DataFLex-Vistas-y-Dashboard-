@@ -7,23 +7,23 @@ GroupCount=1
 HorizontalGroups=1
 [TabGroup0]
 GroupSize=40
-SelectedTab=3
+SelectedTab=2
 [Window0]
 Filename=Workspace Dashboard
 ViewType=101
-Top=21
+Top=31
 Left=0
-Bottom=914
-Right=1409
+Bottom=1520
+Right=1393
 TabIndex=0
 TabGroup=0
 [Window1]
 Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\WebApp.src
 ViewType=1
-Top=21
+Top=31
 Left=0
-Bottom=914
-Right=1409
+Bottom=1520
+Right=1393
 CursorLine=0
 CursorColumn=0
 TabIndex=1
@@ -31,20 +31,11 @@ TabGroup=0
 [Window2]
 Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\SelectEntrenador.wo
 ViewType=1
-Top=21
+Top=31
 Left=0
-Bottom=914
-Right=1409
-CursorLine=65
-CursorColumn=33
+Bottom=1520
+Right=1393
+CursorLine=161
+CursorColumn=86
 TabIndex=2
-TabGroup=0
-[Window3]
-Filename=C:\DataFlex Projects\FutbolWebApp\AppSrc\Dashboard.wo
-ViewType=102
-Top=21
-Left=0
-Bottom=914
-Right=1409
-TabIndex=3
 TabGroup=0

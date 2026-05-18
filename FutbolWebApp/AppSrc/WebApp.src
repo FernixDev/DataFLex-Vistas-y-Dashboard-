@@ -144,7 +144,13 @@ Object oWebApp is a cWebApp
     Use WebResourceManager.wo
     
     Use Dashboard.wo
+    Use SelectLiga.wo
+    Use ZoomLiga.wo
+    Use SelectJugador.wo
+    Use ZoomJugador.wo
+    Use SelectPosicion.wo
     Use SelectEntrenador.wo
+    Use SelectEquipo.wo
     Use ZoomEntrenador.wo
     Set phoDefaultView to oDashboard
 
